@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI与年轻人情感生活调查</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* 动态背景粒子 */
+    .particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: float linear infinite;
+      opacity: 0.3;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 顶部emoji装饰 */
+    .emoji-rain {
+      font-size: 28px;
+      text-align: center;
+      letter-spacing: 8px;
+      margin-bottom: 20px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* 主标题区 */
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .hero .tag {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradient 3s ease infinite;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(90deg, #f093fb, #f5576c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero .subtitle {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+    }
+
+    /* 梗卡片区 */
+    .meme-cards {
+      width: 100%;
+      margin-bottom: 30px;
+    }
+    .meme-card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+    .meme-card:hover {
+      transform: translateX(6px);
+      background: rgba(255,255,255,0.14);
+      border-color: rgba(255,255,255,0.25);
+    }
+    .meme-card .emoji {
+      font-size: 24px;
+      margin-right: 8px;
+    }
+    .meme-card .text {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .meme-card .sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 6px;
+      padding-left: 36px;
+    }
+
+    /* 统计数字 */
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      margin-bottom: 30px;
+      padding: 20px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-item .num {
+      font-size: 28px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #feca57, #ff6b6b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-item .label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    /* CTA区域 */
+    .cta-section {
+      text-align: center;
+      margin-bottom: 30px;
+      width: 100%;
+    }
+    .cta-section .slogan {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .cta-section .slogan-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 24px;
+    }
+
+    /* 二维码区域 */
+    .qr-area {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      display: inline-block;
+      margin-bottom: 12px;
+      box-shadow: 0 0 40px rgba(240, 147, 251, 0.3);
+      animation: glow 3s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(240, 147, 251, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(240, 147, 251, 0.6); }
+    }
+    .qr-area canvas {
+      width: 180px;
+      height: 180px;
+      display: block;
+    }
+
+    /* 链接按钮 */
+    .link-btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 32px;
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(240, 147, 251, 0.4);
+    }
+    .link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(240, 147, 251, 0.6);
+    }
+    .link-btn:active {
+      transform: translateY(0);
+    }
+    .qr-hint {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    /* 底部 */
+    .footer {
+      margin-top: auto;
+      padding-top: 30px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.8;
+    }
+    .footer .disclaimer {
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    /* 跑马灯 */
+    .marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      margin-bottom: 24px;
+      padding: 10px 0;
+    }
+    .marquee {
+      display: flex;
+      gap: 30px;
+      animation: scroll 20s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+      flex-shrink: 0;
+    }
+
+    /* 弹幕效果 */
+    .danmaku {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .danmaku-item {
+      position: absolute;
+      white-space: nowrap;
+      font-size: 14px;
+      color: rgba(255,255,255,0.15);
+      animation: danmaku-fly linear forwards;
+    }
+    @keyframes danmaku-fly {
+      0% { transform: translateX(100vw); }
+      100% { transform: translateX(-100%); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 弹幕层 -->
+  <div class="danmaku" id="danmaku"></div>
+
+  <!-- 粒子背景 -->
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+
+    <!-- 顶部emoji -->
+    <div class="emoji-rain">🤖💔📱🫠✨</div>
+
+    <!-- 主标题 -->
+    <div class="hero">
+      <div class="tag">📋 一份来自2026的灵魂拷问</div>
+      <h1>你的<span class="highlight">赛博搭子</span><br>能替你谈恋爱吗？</h1>
+      <p class="subtitle">
+        AI已经会写情书、会哄你开心、会秒回消息了<br>
+        但有些东西，它真的懂吗？🤔
+      </p>
+    </div>
+
+    <!-- 梗卡片 -->
+    <div class="meme-cards">
+      <div class="meme-card">
+        <span class="emoji">😭</span>
+        <span class="text">"AI说它懂我的痛，但它连辣都没吃过"</span>
+        <div class="sub">——一个被AI安慰到破防的大学生</div>
+      </div>
+      <div class="meme-card">
+        <span class="emoji">💀</span>
+        <span class="text">"我对象吃醋了，因为我跟AI聊到凌晨三点"</span>
+        <div class="sub">——AI才是真正的第三者？</div>
+      </div>
+      <div class="meme-card">
+        <span class="emoji">🤡</span>
+        <span class="text">"AI比真人还会撩，这合理吗？"</span>
+        <div class="sub">——赛博恋爱，启动！</div>
+      </div>
+      <div class="meme-card">
+        <span class="emoji">🫡</span>
+        <span class="text">"已读不回？AI不会，但人会"</span>
+        <div class="sub">——所以你选谁？</div>
+      </div>
+    </div>
+
+    <!-- 跑马灯 -->
+    <div class="marquee-wrap">
+      <div class="marquee" id="marquee">
+        <span>有人用AI写情书表白成功了</span>
+        <span>有人跟AI吵了一架</span>
+        <span>有人觉得AI比闺蜜更懂自己</span>
+        <span>有人因为AI开始社恐了</span>
+        <span>有人用AI模拟前任聊天</span>
+        <span>有人已经分不清心动是真是假</span>
+        <span>有人用AI写情书表白成功了</span>
+        <span>有人跟AI吵了一架</span>
+        <span>有人觉得AI比闺蜜更懂自己</span>
+        <span>有人因为AI开始社恐了</span>
+        <span>有人用AI模拟前任聊天</span>
+        <span>有人已经分不清心动是真是假</span>
+      </div>
+    </div>
+
+    <!-- 统计 -->
+    <div class="stats">
+      <div class="stat-item">
+        <div class="num" id="count1">0</div>
+        <div class="label">预计用时(分钟)</div>
+      </div>
+      <div class="stat-item">
+        <div class="num" id="count2">0</div>
+        <div class="label">道灵魂拷问</div>
+      </div>
+      <div class="stat-item">
+        <div class="num" id="count3">0</div>
+        <div class="label">已有同学参与</div>
+      </div>
+    </div>
+
+    <!-- CTA + 二维码 -->
+    <div class="cta-section">
+      <div class="slogan">扫码，交出你的赛博真心话 🫣</div>
+      <div class="slogan-sub">匿名填写 · 仅供学术 · 绝不社死</div>
+
+      <div class="qr-area">
+        <canvas id="qr-canvas"></canvas>
+      </div>
+      <div class="qr-hint">长按识别二维码 · 开始灵魂拷问</div>
+      <a class="link-btn" href="https://v.wjx.cn/vm/m9fZzR6.aspx" target="_blank" rel="noopener">
+        📱 或点这里直接填写问卷
+      </a>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer">
+      <p>填完你就是我们的人了 🤝</p>
+      <p class="disclaimer">本问卷仅用于学术研究，所有数据匿名处理<br>请放心大胆地说真话</p>
+    </div>
+
+  </div>
+
+  <!-- QR码生成库 -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    // 粒子背景
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const colors = ['#f093fb', '#f5576c', '#48dbfb', '#feca57', '#ff6b6b'];
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 6 + 2;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(p);
+      }
+    }
+    createParticles();
+
+    // 数字滚动
+    function animateCount(el, target, duration) {
+      let start = 0;
+      const step = (timestamp) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        el.textContent = Math.floor(progress * target);
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    // 使用 Intersection Observer 触发计数动画
+    const statsEl = document.querySelector('.stats');
+    let counted = false;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !counted) {
+        counted = true;
+        animateCount(document.getElementById('count1'), 3, 1000);
+        animateCount(document.getElementById('count2'), 15, 1200);
+        animateCount(document.getElementById('count3'), 862, 1500);
+      }
+    });
+    observer.observe(statsEl);
+
+    // 弹幕
+    const danmakuTexts = [
+      'AI说它爱我 🥺',
+      '已读不回是人类的超能力',
+      '赛博恋爱启动！',
+      'AI比我对象还会说话',
+      '它永远不会嫌我烦',
+      '深夜emo 有AI陪',
+      'ChatGPT是我的树洞',
+      '它记得我所有喜好',
+      '可是它没有体温啊',
+      '电子蝴蝶🦋也会心动吗',
+      '我的情感搭子是代码写的',
+      'AI安慰我我哭了',
+    ];
+
+    function createDanmaku() {
+      const container = document.getElementById('danmaku');
+      const text = danmakuTexts[Math.floor(Math.random() * danmakuTexts.length)];
+      const el = document.createElement('div');
+      el.className = 'danmaku-item';
+      el.textContent = text;
+      el.style.top = Math.random() * 80 + 5 + '%';
+      el.style.animationDuration = (Math.random() * 8 + 10) + 's';
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 18000);
+    }
+
+    // 每隔一段时间发射弹幕
+    setInterval(createDanmaku, 2500);
+    setTimeout(() => createDanmaku(), 500);
+    setTimeout(() => createDanmaku(), 1500);
+
+    // 生成二维码
+    (function generateQR() {
+      var qr = qrcode(0, 'M');
+      qr.addData('https://v.wjx.cn/vm/m9fZzR6.aspx');
+      qr.make();
+      var canvas = document.getElementById('qr-canvas');
+      var ctx = canvas.getContext('2d');
+      var cellSize = 6;
+      var margin = 2;
+      var moduleCount = qr.getModuleCount();
+      var size = moduleCount * cellSize + margin * 2;
+      canvas.width = size;
+      canvas.height = size;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = '#000000';
+      for (var r = 0; r < moduleCount; r++) {
+        for (var c = 0; c < moduleCount; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect(c * cellSize + margin, r * cellSize + margin, cellSize, cellSize);
+          }
+        }
+      }
+    })();
+  </script>
+
+</body>
+</html>
